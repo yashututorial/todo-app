@@ -1,0 +1,158 @@
+:root {
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --danger: #ef4444;
+  --border: #e5e7eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, sans-serif;
+  background: linear-gradient(180deg, #e5efff 0%, #f8fafc 100%);
+  color: var(--text);
+}
+
+.app-shell {
+  width: min(760px, 96%);
+  margin: 3rem auto;
+  padding: 1.5rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+header p {
+  margin: 0.5rem auto 0;
+  color: var(--muted);
+}
+
+.todo-form-card,
+.todo-list-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+}
+
+.todo-form-card {
+  margin-bottom: 1rem;
+}
+
+#todo-form {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr auto;
+}
+
+#todo-input {
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  font-size: 1rem;
+}
+
+#todo-form button {
+  border: none;
+  background: var(--primary);
+  color: white;
+  padding: 0.95rem 1.4rem;
+  border-radius: 0.85rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+#todo-form button:hover {
+  background: #1d4ed8;
+}
+
+#todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.todo-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+}
+
+.todo-item .task-text {
+  margin: 0;
+  word-break: break-word;
+}
+
+.todo-item .task-text.editing {
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+}
+
+.todo-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.todo-actions button {
+  border: none;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.todo-actions button.edit {
+  background: #f3f4f6;
+  color: var(--text);
+}
+
+.todo-actions button.save {
+  background: #22c55e;
+  color: white;
+}
+
+.todo-actions button.delete {
+  background: var(--danger);
+  color: white;
+}
+
+.empty-label {
+  margin: 0.7rem 0 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  #todo-form {
+    grid-template-columns: 1fr;
+  }
+
+  .todo-actions {
+    flex-wrap: wrap;
+  }
+}
